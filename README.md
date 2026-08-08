@@ -1,41 +1,56 @@
 # SafeDarshan
 
-AI + IoT crowd management platform for Somnath, Dwarka, Ambaji and Pavagadh.
-Built for SVH26008 (Team LuneX).
+**AI + IoT crowd management platform for Somnath, Dwarka, Ambaji and
+Pavagadh.**\
+Built for **SVH26008 (Team LuneX)**.
 
-This is the Phase 2 prototype: a real, runnable full-stack app implementing
-the core ideas from the Phase 1 pitch — crowd forecasting, smart digital
-queuing, and emergency alerting — against a working API and database.
+## 🚀 Live Demo
 
-A separate, no-install interactive demo (`SafeDarshan_Prototype_Demo.html`)
-covers all 7 problem-statement areas (queue, IoT/surveillance, emergency,
-traffic, My Darshan, accessibility) for showing judges quickly. This project
-is the real backend/frontend to build on afterward.
+**SafeDarshan:** https://safedarshan-2.onrender.com
 
-## Architecture
+The deployed application provides the working SafeDarshan dashboard with
+crowd monitoring, forecasting, digital queuing, emergency simulation,
+traffic & parking, accessibility, and devotee-facing features.
 
-- **Backend**: FastAPI + SQLAlchemy. SQLite by default (zero setup), swaps to
-  PostgreSQL by setting one environment variable.
-- **Frontend**: React + Vite, talking to the backend over a dev proxy. Full
-  tabbed dashboard matching the HTML demo: Overview (density gauge + forecast
-  chart), Smart Queue, Surveillance & IoT, Emergency, Traffic & Parking, and
-  My Darshan (multilingual + accessibility mode — a devotee-facing view
-  inside this same dashboard, not a separate app). Cameras and parking lots
-  are frontend mock data (`src/api.js` → `MOCK`) since there's no physical
-  IoT hardware to connect to yet — swap for real endpoints once sensors are
-  deployed.
-- **Forecasting**: a seasonal baseline model (`app/forecasting.py`) standing
-  in for the LSTM/ARIMA model from the research doc — same input/output
-  contract, so you can swap in a trained model without touching the API.
+> **Note:** The application is deployed on Render. The local-development
+> commands below are only for developers who want to run the project on
+> their own machine.
 
-```
+## 🎯 Project Overview
+
+This is the Phase 2 prototype: a real, runnable full-stack app
+implementing the core ideas from the Phase 1 pitch --- crowd
+forecasting, smart digital queuing, and emergency alerting --- against a
+working API and database.
+
+A separate, no-install interactive demo
+(`SafeDarshan_Prototype_Demo.html`) covers the problem-statement areas
+for showing judges quickly. This project is the real backend/frontend to
+build on afterward.
+
+## 🏗️ Architecture
+
+-   **Backend:** FastAPI + SQLAlchemy. SQLite by default, with
+    PostgreSQL support through an environment variable.
+-   **Frontend:** React + Vite. The production deployment serves the
+    SafeDarshan dashboard with Overview, Smart Queue, Surveillance &
+    IoT, Emergency, Traffic & Parking, and My Darshan.
+-   **IoT/Camera data:** Camera and parking data are currently simulated
+    frontend data because physical IoT hardware is not yet connected.
+-   **Forecasting:** A seasonal baseline model (`app/forecasting.py`)
+    stands in for the planned LSTM/ARIMA model. The API contract is
+    designed so a trained model can be integrated later.
+
+## 📁 Project Structure
+
+``` text
 safedarshan/
   backend/
     app/
       main.py            FastAPI app, CORS, demo data seeding
       models.py          SQLAlchemy tables: sites, tokens, alerts, cameras
       schemas.py         Pydantic request/response shapes
-      database.py        SQLite by default, Postgres via DATABASE_URL
+      database.py        SQLite by default, PostgreSQL via DATABASE_URL
       forecasting.py     Crowd density forecasting model
       routers/
         sites.py         GET sites, simulate live density tick
@@ -45,65 +60,94 @@ safedarshan/
     requirements.txt
   frontend/
     src/
-      App.jsx            Main dashboard (site picker, live stats, actions)
+      App.jsx            Main dashboard
       api.js             Fetch wrapper for the backend
       index.css
-    vite.config.js        Proxies /api to the backend on :8000
+    vite.config.js       Development API proxy configuration
 ```
 
-## Running it
+## ▶️ Running Locally
+
+The following commands are for local development only.
 
 ### 1. Backend
 
-```bash
+``` bash
 cd backend
-python3 -m venv venv && source venv/bin/activate   # optional but recommended
+python3 -m venv venv
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Runs on `http://localhost:8000`. Interactive API docs at
-`http://localhost:8000/docs`. On first run it auto-seeds the 4 pilgrimage
-sites with sample data.
-
-To use PostgreSQL instead of SQLite:
-
-```bash
-export DATABASE_URL=postgresql://user:password@localhost:5432/safedarshan
-```
+On first run, the backend automatically seeds the four pilgrimage sites
+with sample data.
 
 ### 2. Frontend
 
-```bash
+``` bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Runs on `http://localhost:5173` and proxies `/api/*` to the backend. Open it
-in a browser — pick a site, watch density update every few seconds, issue a
-darshan token, and trigger the emergency simulation button.
+The frontend communicates with the backend through the Vite development
+proxy. Open the local development address shown by Vite in your
+terminal.
 
-## API summary
+## ☁️ Deployment
 
-| Endpoint | Method | Purpose |
-|---|---|---|
-| `/api/sites/` | GET | List all 4 sites with live stats |
-| `/api/sites/{slug}/simulate-tick` | POST | Nudge density (stands in for live IoT feed) |
-| `/api/queue/token` | POST | Issue a digital darshan token (auto-throttles if density ≥ 80%) |
-| `/api/queue/tokens/{slug}` | GET | List recent tokens for a site |
-| `/api/forecast/{slug}` | GET | 24-hour crowd density forecast |
-| `/api/forecast/{slug}/recommendation` | GET | Recommended staffing/gate action |
-| `/api/alerts/{slug}` | GET | Alert log for a site |
-| `/api/alerts/` | POST | Log a new alert |
-| `/api/alerts/{slug}/panic-simulation` | POST | One-click compression/stampede-risk demo trigger |
+The production frontend is deployed on **Render**.
 
-## Next steps toward a full production system
+**Live application:**\
+https://safedarshan-2.onrender.com
 
-- Replace `forecasting.py` with a trained LSTM/ARIMA model fed by real
-  historical footfall + festival calendar data.
-- Replace the density "simulate-tick" endpoint with real YOLOv8 + IoT sensor
-  ingestion (CCTV person-counting, IR/BLE beam counters).
-- Add auth for the admin dashboard and rate-limit the public token endpoint.
-- Add the multilingual pilgrim-facing mobile app (Flutter) and SMS/WhatsApp
-  gateway described in the Phase 1 pitch.
+The hosted deployment is independent of the developer's computer, so the
+application does not require VS Code, a local terminal, or a local
+development server to remain open.
+
+## 🔌 API Summary
+
+  -------------------------------------------------------------------------------------------
+  Endpoint                                Method                  Purpose
+  --------------------------------------- ----------------------- ---------------------------
+  `/api/sites/`                           GET                     List all 4 sites with live
+                                                                  stats
+
+  `/api/sites/{slug}/simulate-tick`       POST                    Nudge density as a
+                                                                  simulated live IoT feed
+
+  `/api/queue/token`                      POST                    Issue a digital darshan
+                                                                  token
+
+  `/api/queue/tokens/{slug}`              GET                     List recent tokens for a
+                                                                  site
+
+  `/api/forecast/{slug}`                  GET                     24-hour crowd density
+                                                                  forecast
+
+  `/api/forecast/{slug}/recommendation`   GET                     Recommended staffing/gate
+                                                                  action
+
+  `/api/alerts/{slug}`                    GET                     Alert log for a site
+
+  `/api/alerts/`                          POST                    Log a new alert
+
+  `/api/alerts/{slug}/panic-simulation`   POST                    One-click
+                                                                  compression/stampede-risk
+                                                                  demo trigger
+  -------------------------------------------------------------------------------------------
+
+## 🔮 Next Steps Toward a Full Production System
+
+-   Replace `forecasting.py` with a trained LSTM/ARIMA model fed by real
+    historical footfall and festival-calendar data.
+-   Replace the density `simulate-tick` endpoint with real YOLOv8 + IoT
+    sensor ingestion (CCTV person counting, IR/BLE beam counters).
+-   Add authentication for the admin dashboard and rate limiting for the
+    public token endpoint.
+-   Add the multilingual pilgrim-facing mobile app (Flutter) and
+    SMS/WhatsApp gateway described in the Phase 1 pitch.
+
+## 👥 Team
+
+**Team LuneX --- SVH26008**
