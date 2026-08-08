@@ -147,6 +147,16 @@ development server to remain open.
     public token endpoint.
 -   Add the multilingual pilgrim-facing mobile app (Flutter) and
     SMS/WhatsApp gateway described in the Phase 1 pitch.
+  -------------------------------------------------------------------------------------------
+  
+##  Deployment Budget
+
+The project includes a detailed hardware deployment budget covering
+Somnath, Dwarka, Ambaji and Pavagadh, along with estimated annual
+operating costs.
+
+ [View SafeDarshan Deployment Budget](docs/SafeDarshan_Deployment_Budget.xlsx)
+ -------------------------------------------------------------------------------------------
 
 ##  Team
 
