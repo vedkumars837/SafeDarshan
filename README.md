@@ -4,7 +4,7 @@
 Pavagadh.**\
 Built for **SVH26008 (Team LuneX)**.
 
-## 🚀 Live Demo
+##  Live Demo
 
 **SafeDarshan:** https://safedarshan-2.onrender.com
 
@@ -16,7 +16,7 @@ traffic & parking, accessibility, and devotee-facing features.
 > commands below are only for developers who want to run the project on
 > their own machine.
 
-## 🎯 Project Overview
+##  Project Overview
 
 This is the Phase 2 prototype: a real, runnable full-stack app
 implementing the core ideas from the Phase 1 pitch --- crowd
@@ -28,7 +28,7 @@ A separate, no-install interactive demo
 for showing judges quickly. This project is the real backend/frontend to
 build on afterward.
 
-## 🏗️ Architecture
+##  Architecture
 
 -   **Backend:** FastAPI + SQLAlchemy. SQLite by default, with
     PostgreSQL support through an environment variable.
@@ -41,7 +41,7 @@ build on afterward.
     stands in for the planned LSTM/ARIMA model. The API contract is
     designed so a trained model can be integrated later.
 
-## 📁 Project Structure
+##  Project Structure
 
 ``` text
 safedarshan/
@@ -66,7 +66,7 @@ safedarshan/
     vite.config.js       Development API proxy configuration
 ```
 
-## ▶️ Running Locally
+##  Running Locally
 
 The following commands are for local development only.
 
@@ -94,7 +94,7 @@ The frontend communicates with the backend through the Vite development
 proxy. Open the local development address shown by Vite in your
 terminal.
 
-## ☁️ Deployment
+##  Deployment
 
 The production frontend is deployed on **Render**.
 
@@ -105,7 +105,7 @@ The hosted deployment is independent of the developer's computer, so the
 application does not require VS Code, a local terminal, or a local
 development server to remain open.
 
-## 🔌 API Summary
+##  API Summary
 
   -------------------------------------------------------------------------------------------
   Endpoint                                Method                  Purpose
@@ -137,7 +137,7 @@ development server to remain open.
                                                                   demo trigger
   -------------------------------------------------------------------------------------------
 
-## 🔮 Next Steps Toward a Full Production System
+##  Next Steps Toward a Full Production System
 
 -   Replace `forecasting.py` with a trained LSTM/ARIMA model fed by real
     historical footfall and festival-calendar data.
@@ -148,6 +148,6 @@ development server to remain open.
 -   Add the multilingual pilgrim-facing mobile app (Flutter) and
     SMS/WhatsApp gateway described in the Phase 1 pitch.
 
-## 👥 Team
+##  Team
 
 **Team LuneX --- SVH26008**
